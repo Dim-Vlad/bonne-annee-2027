@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bonne année 2027 à tout le club de volley</title>
+<meta name="description" content="Touchez pour servir le premier ballon de l'année.">
+<meta name="theme-color" content="#0d1c58">
+
+<!-- Aperçu du lien partagé (WhatsApp, Messenger, Facebook, iMessage, LinkedIn, X…).
+     Ces adresses doivent être complètes : à modifier si le site change d'adresse. -->
+<link rel="canonical" href="https://dim-vlad.github.io/bonne-annee-2027/volley/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://dim-vlad.github.io/bonne-annee-2027/volley/">
+<meta property="og:title" content="Bonne année 2027 à tout le club de volley !">
+<meta property="og:description" content="Touchez pour servir le premier ballon de l'année.">
+<meta property="og:image" content="https://dim-vlad.github.io/bonne-annee-2027/volley/invitation-volley.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bonne année 2027, écrit en étincelles au-dessus de la rade de Toulon, un ballon de volley à la place du zéro, avec un bouton « Servir un ballon »">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1c58'/%3E%3Cpath d='M16 5v22M5 16h22M8 8l16 16M24 8L8 24' stroke='%23ffd36b' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Playwrite+FR+Moderne&display=swap">
+
+<style>
+  :root {
+    --nuit: #0d1c58;
+    --crepuscule: #3a3f9a;
+    --aurore: #e88aa0;
+    --eau: #0a1648;
+    --or: #ffd36b;
+    --craie: #fff6dc;
+    --horizon: 70svh;
+    --unite: min(1vw, 1.5svh);
+    --texte: "Bricolage Grotesque", system-ui, sans-serif;
+    --ecriture: "Playwrite FR Moderne", "Segoe Script", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--eau); }
+  body { font-family: var(--texte); color: var(--craie); }
+
+  .scene {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: var(--horizon) auto;
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    background:
+      linear-gradient(var(--nuit), var(--crepuscule) 62%, #7d5a9f 82%, var(--aurore)) top / 100% var(--horizon) no-repeat,
+      linear-gradient(#4b3f86, var(--eau) 45%) 0 var(--horizon) / 100% calc(100svh - var(--horizon)) no-repeat,
+      var(--eau);
+  }
+  canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 100svh; }
+
+  .ciel, .rive { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .ciel { justify-content: center; gap: calc(var(--unite) * 3); padding-bottom: 9svh; }
+
+  h1 {
+    font: 400 calc(var(--unite) * 7.2) / 1.5 var(--ecriture);
+    white-space: nowrap;
+    text-shadow: 0 0 .12em #ffd36bcc, 0 0 .5em #ff9d5c88;
+  }
+  .js h1:not(.fini) { text-shadow: 0 0 .08em #ffd36bcc; }
+  .js h1 { transition: text-shadow .8s; clip-path: inset(-50% calc(100% - var(--trace, -6%)) -50% -5%); }
+  .js h1.fini { clip-path: none; }
+  .lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .annee { width: calc(var(--unite) * 66); aspect-ratio: 3.1; }
+
+  .rive {
+    justify-content: center;
+    gap: clamp(14px, 2.6svh, 24px);
+    padding: 24px 24px max(24px, env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .rive p {
+    max-width: 34ch;
+    font-size: clamp(1.125rem, .95rem + .8vw, 1.5rem);
+    line-height: 1.4;
+    text-wrap: balance;
+    text-shadow: 0 0 12px var(--eau), 0 0 4px var(--eau);
+  }
+  button {
+    font: 600 1.0625rem/1 var(--texte);
+    color: var(--nuit);
+    background: var(--or);
+    border: 0;
+    border-radius: 99px;
+    padding: 16px 26px;
+    cursor: pointer;
+    transition: background .15s, transform .15s;
+  }
+  button:hover { background: var(--craie); }
+  button:active { transform: scale(.96); }
+  button:focus-visible { outline: 3px solid var(--craie); outline-offset: 4px; }
+
+  .js .rive { opacity: 0; transition: opacity 1.2s; }
+  .js .rive.visible { opacity: 1; }
+
+  @media (orientation: portrait) {
+    :root { --unite: min(1.36vw, 1.2svh); }
+    .ciel { gap: 4svh; }
+  }
+
+  @media (max-height: 600px) {
+    .rive { padding-block: 10px; gap: 12px; }
+    .rive p { font-size: 1rem; line-height: 1.3; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .rive { flex-direction: row; gap: 28px; text-align: left; }
+    button { flex: none; }
+  }
+
+  /* Mode affiche : sert uniquement à fabriquer invitation-volley.jpg (volley/index.html?affiche) */
+  .affiche { --unite: .92vw; --horizon: 75svh; }
+  .affiche .ciel { gap: 4px; padding-bottom: 72px; }
+  .affiche .rive { padding: 0 0 14px; }
+  .affiche .rive p { display: none; }
+  .affiche button { position: relative; font-size: 43px; padding: 26px 50px; box-shadow: 0 0 60px #ffb35c99; }
+  .affiche button::after {
+    content: ""; position: absolute; right: -40px; bottom: -24px; width: 84px; height: 84px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 13.5V4.2a1.7 1.7 0 0 1 3.4 0V10l6.300 1.300a2.600 2.600 0 0 1 2.100 2.900l-.6 4.300A4 4 0 0 1 15.200 22h-3.400a4 4 0 0 1-3.100-1.500l-4.300-5.300a1.600 1.600 0 0 1 2.400-2.100z' fill='%23fff6dc' stroke='%230d1c58' stroke-width='1.300' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .rive, button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="scene" id="scene">
+  <canvas id="toile" aria-hidden="true"></canvas>
+  <div class="ciel">
+    <h1 id="titre">Bonne année<span class="lu"> 2027</span></h1>
+    <div class="annee" id="annee" aria-hidden="true"></div>
+  </div>
+  <div class="rive" id="rive">
+    <p>Que 2027 soit remplie de victoires, de succès et de beaux échanges, sur le terrain comme dans la vie.</p>
+    <button type="button" id="feu">Servir un ballon</button>
+  </div>
+</main>
+
+<script>
+(() => {
+  const racine = document.documentElement;
+  racine.classList.add('js');
+  const $ = id => document.getElementById(id);
+  const scene = $('scene'), toile = $('toile'), titre = $('titre'), annee = $('annee'), rive = $('rive');
+  const ctx = toile.getContext('2d');
+  const affiche = new URLSearchParams(location.search).has('affiche');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (affiche) racine.classList.add('affiche');
+
+  const OR = '#ffd36b', ROSE = '#ff7d9c', MENTHE = '#8ff0d0', CRAIE = '#fff6dc', CIEL = '#9cc4ff';
+  const COULEURS = [OR, ROSE, MENTHE, CIEL, CRAIE];
+  const HORIZON = .7;
+  const DEBUT_CHIFFRES = 1.7, FIN_ECRITURE = 2.4, BOUQUETS = 14;
+
+  // Hasard reproductible : l'affiche est identique à chaque génération.
+  let graine = affiche ? 2027 : Date.now() >>> 0;
+  const hasard = () => {
+    graine = (graine + 0x6D2B79F5) | 0;
+    let t = Math.imul(graine ^ graine >>> 15, 1 | graine);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  const entre = (a, b) => a + hasard() * (b - a);
+  const choix = liste => liste[Math.floor(hasard() * liste.length)];
+  const nouvelleToile = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+
+  // Une lueur précalculée par couleur
+  const lueurs = Object.fromEntries(COULEURS.map(c => {
+    const t = nouvelleToile(64, 64), x = t.getContext('2d');
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, '#fff'); g.addColorStop(.16, c); g.addColorStop(.34, c + '55'); g.addColorStop(1, c + '00');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    return [c, t];
+  }));
+
+  // Un ballon de volley : six faces de trois bandes, comme un cube gonflé en sphère.
+  // Rend la couleur du panneau au point (x, y, z), ou null sur une couture.
+  function panneau(x, y, z, couture) {
+    const ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z), m = Math.max(ax, ay, az);
+    const [bande, autre] = (m === ax ? [y, z] : m === ay ? [z, x] : [x, y]).map(v => v / m);
+    if (Math.abs(Math.abs(bande) - 1 / 3) < couture || Math.max(Math.abs(bande), Math.abs(autre)) > 1 - couture) return null;
+    return bande < -1 / 3 ? CIEL : bande > 1 / 3 ? OR : CRAIE;
+  }
+  function tourner([x, y, z], a) {
+    [x, z] = [x * Math.cos(a) + z * Math.sin(a), z * Math.cos(a) - x * Math.sin(a)];
+    [y, z] = [y * .83 - z * .56, z * .83 + y * .56];
+    return [x * .94 - y * .34, y * .94 + x * .34, z];
+  }
+  // Le petit ballon qui part au service
+  const ballon = (() => {
+    const n = 96, t = nouvelleToile(n, n), c = t.getContext('2d'), img = c.createImageData(n, n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const x = (i + .5) / n * 2 - 1, y = (j + .5) / n * 2 - 1, d = x * x + y * y;
+      if (d > 1) continue;
+      const z = Math.sqrt(1 - d), p = panneau(...tourner([x, y, z], .6), .07) || '#26307a', o = (j * n + i) * 4;
+      const jour = .62 + .38 * Math.max(0, z * .7 - y * .5 - x * .3);
+      [1, 3, 5].forEach((k, q) => img.data[o + q] = parseInt(p.slice(k, k + 2), 16) * Math.min(1, jour * 1.15));
+      img.data[o + 3] = Math.min(1, (1 - Math.sqrt(d)) * n / 2) * 255;
+    }
+    c.putImageData(img, 0, 0);
+    return t;
+  })();
+
+  let W, H, sol, dpr, echelle, decor, air, actx, chiffres = [], encre = [], boiteTitre;
+  let fusees = [], etincelles = [], temps = 0;
+  let chiffresLances = 0, bouquets = 0, prochain = 0;
+
+  function preparer() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = toile.clientWidth; H = toile.clientHeight; sol = Math.round(H * HORIZON);
+    if (affiche) sol = Math.round(H * .75);
+    toile.width = W * dpr; toile.height = H * dpr;
+    echelle = Math.max(.6, Math.min(W, H * 1.3) / 1000);
+    air = nouvelleToile(W * dpr, sol * dpr); actx = air.getContext('2d');
+    dessinerDecor(); placerChiffres(); lireTitre();
+  }
+
+  // La rade de Toulon vue de la mer, sur un panorama de 1440 unités centré à l'écran :
+  // le Faron et sa falaise, le Coudon derrière, la ville, le port et la base navale.
+  const MONTS_OUEST = [[-400, 40], [-200, 58], [0, 66], [70, 80], [135, 92], [205, 84], [280, 68], [350, 60], [430, 52], [560, 0]];
+  const COUDON = [[820, 0], [900, 62], [960, 88], [1005, 120], [1030, 142], [1052, 154], [1070, 147], [1105, 116], [1160, 88], [1250, 64], [1440, 46], [1640, 54], [1840, 40]];
+  const FARON = [[300, 0], [370, 48], [430, 72], [490, 98], [550, 110], [630, 115], [700, 124], [780, 129], [846, 133], [856, 122], [880, 114], [893, 90], [935, 66], [1010, 44], [1120, 24], [1260, 0]];
+
+  function dessinerDecor() {
+    decor = nouvelleToile(W * dpr, sol * dpr);
+    const c = decor.getContext('2d'); c.scale(dpr, dpr);
+    for (let i = 0; i < W * sol / 6500; i++) {
+      c.globalAlpha = entre(.2, .75); c.fillStyle = CRAIE;
+      c.beginPath(); c.arc(hasard() * W, hasard() ** 1.5 * sol * .8, entre(.4, 1.3), 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+
+    const kx = Math.max(W / 1440, .5), ky = affiche ? .5 : Math.min(H, 1000) / 1000, e = Math.max(.62, Math.min(kx, ky * 1.15));
+    const X = x => W / 2 + (x - 720) * kx, Y = y => sol - y * ky;
+    const altitude = (monts, x) => {
+      const i = monts.findIndex(p => p[0] > x);
+      if (i < 1) return 0;
+      const [a, b] = [monts[i - 1], monts[i]];
+      return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+    };
+    const relief = (monts, couleur, falaise) => {
+      const debut = monts[0][0], fin = monts.at(-1)[0], crete = [];
+      for (let x = debut; x <= fin; x += 5) { const h = altitude(monts, x); crete.push([x, h + Math.min(h * .05, 2.4) * entre(-1, 1)]); }
+      c.fillStyle = couleur; c.beginPath(); c.moveTo(X(debut), sol);
+      crete.forEach(([x, h]) => c.lineTo(X(x), Y(h)));
+      c.lineTo(X(fin), sol); c.fill();
+      if (!falaise) return;
+      const [x1, x2, haut, clair] = falaise, roche = crete.filter(([x]) => x >= x1 && x <= x2);
+      const pied = roche.map(([x, h]) => [x, h - 3 - haut * Math.sin(Math.PI * (x - x1) / (x2 - x1)) ** .6 * entre(.45, 1.1)]);
+      const g = c.createLinearGradient(0, Y(155), 0, Y(70));
+      g.addColorStop(0, clair); g.addColorStop(1, couleur);
+      c.fillStyle = g; c.beginPath();
+      roche.forEach(([x, h]) => c.lineTo(X(x), Y(h)));
+      pied.reverse().forEach(([x, h]) => c.lineTo(X(x), Y(h)));
+      c.fill();
+      c.strokeStyle = couleur; c.lineWidth = Math.max(.7, kx);
+      for (let i = 1; i < roche.length - 1; i += hasard() < .4 ? 1 : 3) {               // les failles du calcaire
+        const [x, h] = roche[i], h2 = h - haut * entre(.2, .9);
+        c.globalAlpha = entre(.25, .8);
+        c.beginPath(); c.moveTo(X(x), Y(h - entre(1, 6))); c.lineTo(X(x + entre(-9, 5)), Y(h2)); c.stroke();
+      }
+      c.globalAlpha = 1;
+    };
+    relief(MONTS_OUEST, '#57499a');
+    relief(COUDON, '#4b4391', [975, 1125, 44, '#8a6ca8']);
+    relief(FARON, '#35357f', [455, 897, 30, '#b88db4']);
+
+    // Le téléphérique du Faron
+    const bas = [655, 34], haut = [742, 126];
+    c.strokeStyle = '#fff6dc66'; c.lineWidth = .8;
+    c.beginPath(); c.moveTo(X(bas[0]), Y(bas[1])); c.quadraticCurveTo(X(712), Y(72), X(haut[0]), Y(haut[1])); c.stroke();
+    [.36, .7].forEach(t => {
+      const q = i => (1 - t) ** 2 * bas[i] + 2 * t * (1 - t) * [712, 72][i] + t * t * haut[i];
+      c.fillStyle = '#ff5a4f'; c.fillRect(X(q(0)) - 2.5 * e, Y(q(1)), 5 * e, 4.5 * e);
+    });
+
+    // Les pentes habitées
+    const ville = [[-400, 14], [0, 18], [300, 26], [520, 36], [700, 40], [900, 38], [1080, 26], [1300, 20], [1840, 14]];
+    relief(ville, '#1f2568');
+    for (let i = 0; i < W / kx * .6; i++) {
+      const x = 720 + entre(-.5, .5) * W / kx, h = altitude(ville, x) * 1.25;
+      c.globalAlpha = entre(.35, 1); c.fillStyle = choix([OR, OR, OR, '#ffb35c', CRAIE]);
+      const t = entre(1, 1.9);
+      c.fillRect(X(x), Y(3 + hasard() ** 1.4 * h), t, t);
+    }
+    c.globalAlpha = 1;
+
+    // Tout ce qui est au bord de l'eau garde ses proportions : pose(x) y place l'origine
+    const pose = (x, dessin) => { c.save(); c.translate(X(x), sol); c.scale(e, -e); dessin(); c.restore(); };
+    const forme = (couleur, ...points) => { c.fillStyle = couleur; c.beginPath(); points.forEach(p => c.lineTo(...p)); c.fill(); };
+    const fenetres = (x, y, l, h, pasX, pasY, part) => {
+      for (let j = y; j < y + h; j += pasY) for (let i = x; i < x + l; i += pasX)
+        if (hasard() < part) { c.globalAlpha = entre(.5, 1); c.fillStyle = OR; c.fillRect(i, j, 1.5, 1.5); }
+      c.globalAlpha = 1;
+    };
+    const NUIT = '#121a50', COQUE = '#7f86b5', PONT = '#a3a8cf';
+
+    pose(720, () => {                                          // le front de port et ses mâts
+      [[-62, 54, 19], [-4, 62, 22], [62, 48, 18]].forEach(([x, l, h]) => {
+        c.fillStyle = '#6a5a98'; c.fillRect(x, 0, l, h); c.fillStyle = '#8f78ac'; c.fillRect(x, h - 1.5, l, 1.5);
+        fenetres(x + 3, 4, l - 5, h - 6, 4, 4, .6);
+      });
+      c.fillStyle = CRAIE; c.globalAlpha = .7;
+      for (let x = -56; x < 108; x += entre(5, 11)) c.fillRect(x, 0, .6, entre(8, 15));
+      c.globalAlpha = 1;
+    });
+    [[385, -1], [335, -1]].forEach(([x, sens]) => pose(x, () => { // les grues de l'arsenal
+      c.scale(sens, 1); c.strokeStyle = '#8b83bd'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(-5, 0); c.lineTo(0, 30); c.lineTo(5, 0); c.moveTo(0, 28); c.lineTo(0, 40); c.lineTo(34, 52); c.moveTo(0, 40); c.lineTo(-11, 36); c.stroke();
+      c.fillStyle = '#ff5a4f'; c.fillRect(33, 51, 2, 2);
+    }));
+    pose(500, () => {                                          // le porte-avions
+      forme(COQUE, [-84, 11], [-76, 0], [70, 0], [88, 12], [88, 14], [-84, 14]);
+      forme(PONT, [-86, 13], [92, 13], [92, 15.5], [-86, 15.5]);
+      forme(COQUE, [8, 15], [8, 25], [13, 25], [13, 31], [30, 31], [32, 24], [38, 24], [38, 15]);
+      c.fillStyle = COQUE; c.fillRect(20, 31, 1.6, 15); c.fillRect(15, 38, 11, 1.2);
+      fenetres(-70, 6, 140, 2, 7, 4, .7); fenetres(15, 27, 14, 2, 3, 4, 1);
+      c.fillStyle = '#ff5a4f'; c.fillRect(19.8, 46, 2, 2);
+    });
+    pose(905, () => {                                          // la navette de la rade
+      forme(CRAIE, [-25, 8], [-21, 0], [20, 0], [27, 8]);
+      forme('#dfe3f5', [-20, 8], [-20, 15], [12, 15], [17, 8]);
+      c.fillStyle = '#2f6fd0'; c.fillRect(-23, 4.5, 47, 1.6);
+      c.fillStyle = '#35357f'; for (let x = -17; x < 11; x += 5) c.fillRect(x, 10, 3.2, 2.8);
+      c.fillStyle = CRAIE; c.fillRect(0, 15, .9, 7);
+    });
+    pose(1040, () => {                                         // la tour Royale
+      forme(NUIT, [-60, 0], [-34, 5], [60, 7], [260, 9], [420, 0]);
+      forme('#8d6f9f', [-27, 4], [-24, 21], [24, 21], [27, 4]);
+      forme('#a98aae', [-26, 19], [-26, 23], [26, 23], [26, 19]);
+      c.fillStyle = NUIT; for (let x = -18; x <= 18; x += 9) c.fillRect(x - 1, 11, 2, 3.5);
+      c.fillStyle = CRAIE; c.fillRect(-.4, 23, .8, 11);
+    });
+  }
+
+  function placerChiffres() {
+    const b = annee.getBoundingClientRect(), s = scene.getBoundingClientRect();
+    const t = nouvelleToile(b.width, b.height), c = t.getContext('2d', { willReadFrequently: true });
+    const police = '800 100px "Bricolage Grotesque", sans-serif', ecart = affiche ? 1 : 9;
+    c.font = police;
+    const mesures = [...'2027'].map(n => c.measureText(n));
+    const hauteur = mesures[0].actualBoundingBoxAscent;
+    const largeurs = mesures.map((m, i) => i === 1 ? hauteur * 1.1 : m.width);   // le zéro est un ballon
+    const largeur = largeurs.reduce((a, l) => a + l + ecart, -ecart);
+    const k = Math.min(b.width / largeur, b.height / hauteur);
+    const pas = Math.max(4.2, b.width / 135);
+    let x0 = (b.width - largeur * k) / 2;
+    const y0 = b.height / 2 + hauteur * k / 2;
+    chiffres = largeurs.map((l, i) => {
+      if (i === 1) {
+        const c = { x: b.left - s.left + x0 + l * k / 2, y: b.top - s.top + b.height / 2, rayon: hauteur * k * .54, eclate: chiffres[i]?.eclate ?? null };
+        c.points = pointsBallon(c.rayon, pas); x0 += (l + ecart) * k;
+        return c;
+      }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, t.width, t.height);
+      c.setTransform(k, 0, 0, k, x0, y0); c.font = police; c.fillText('2027'[i], 0, 0);
+      const px = c.getImageData(0, 0, t.width, t.height).data, points = [];
+      const cx = x0 + l * k / 2, cy = b.height / 2;
+      for (let y = pas / 2; y < t.height; y += pas) for (let x = pas / 2; x < t.width; x += pas) {
+        const jx = x + entre(-.34, .34) * pas, jy = y + entre(-.34, .34) * pas;
+        if (px[((Math.min(t.height - 1, Math.max(0, jy | 0))) * t.width + Math.min(t.width - 1, Math.max(0, jx | 0))) * 4 + 3] > 120)
+          points.push({ dx: jx - cx, dy: jy - cy, taille: pas * entre(.75, 1.35) * (hasard() < .07 ? 2.1 : 1), phase: hasard() * 7, vitesse: entre(1.5, 4), duree: entre(.7, 1.5), couleur: hasard() < .3 ? CRAIE : OR });
+      }
+      x0 += (l + ecart) * k;
+      return { x: b.left - s.left + cx, y: b.top - s.top + cy, points, eclate: chiffres[i]?.eclate ?? null };
+    });
+  }
+
+  function pointsBallon(rayon, pas) {
+    const maille = pas * .8, n = Math.round(4 * Math.PI * rayon * rayon / (maille * maille)), points = [];
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + .5) / n, q = Math.sqrt(1 - y * y), a = i * 2.39996 + entre(-.3, .3) * maille / rayon;
+      const p = [Math.cos(a) * q, y, Math.sin(a) * q], couleur = panneau(...p, maille * .8 / rayon);
+      if (couleur) points.push({ p, taille: maille * entre(.8, 1.3) * (hasard() < .05 ? 1.8 : 1), phase: hasard() * 7, vitesse: entre(1.5, 4), duree: entre(.7, 1.5), couleur });
+    }
+    return points;
+  }
+
+  // Repère les pixels du titre, pour que les étincelles suivent vraiment le tracé
+  function lireTitre() {
+    const r = document.createRange(); r.selectNodeContents(titre.firstChild);
+    const b = r.getBoundingClientRect(), s = scene.getBoundingClientRect(), st = getComputedStyle(titre);
+    boiteTitre = { x: b.left - s.left, y: b.top - s.top, w: b.width, h: b.height };
+    const t = nouvelleToile(b.width, b.height * 1.4), c = t.getContext('2d', { willReadFrequently: true });
+    c.font = `${st.fontSize} ${st.fontFamily}`;
+    const m = c.measureText('Bonne année');
+    c.fillText('Bonne année', 0, b.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2);
+    const px = c.getImageData(0, 0, t.width, t.height).data;
+    encre = Array.from({ length: t.width }, (_, x) => {
+      const ys = []; for (let y = 0; y < t.height; y += 2) if (px[(y * t.width + x) * 4 + 3] > 120) ys.push(y);
+      return ys;
+    });
+  }
+
+  function lancer(x, y, options = {}) {
+    const duree = entre(.75, 1.05);
+    fusees.push({ x0: x + (x < W / 2 ? 1 : -1) * entre(.12, .3) * W, x, y, t: 0, duree, couleur: choix([OR, ROSE, MENTHE, CIEL]), ...options });
+  }
+
+  function eclater(f) {
+    if (f.chiffre !== undefined) { chiffres[f.chiffre].eclate = temps; return; }
+    const force = entre(190, 290) * echelle * (f.force || 1), nb = Math.round(90 * Math.min(1.3, .6 + echelle * .5));
+    const coeur = choix(COULEURS);
+    for (let i = 0; i < nb; i++) {
+      const a = hasard() * Math.PI * 2, interieur = i < nb * .28;
+      const v = force * (interieur ? entre(.25, .5) : entre(.82, 1.05));
+      etincelles.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, vie: entre(1.2, 2.1), taille: entre(6, 11) * Math.max(.8, echelle), frein: 1.7, poids: 55 * echelle, couleur: interieur ? coeur : f.couleur, trainee: .16 });
+    }
+  }
+
+  function avancer(dt) {
+    temps += dt;
+    if (!calme || affiche) {
+      if (!affiche && temps < FIN_ECRITURE + .2) ecrire();
+      while (chiffresLances < 4 && temps > DEBUT_CHIFFRES + chiffresLances * .32) {
+        const i = chiffresLances++, c = chiffres[i];
+        lancer(c.x, c.y, { chiffre: i, couleur: OR });
+      }
+      if (!affiche && temps > 4.6) rive.classList.add('visible');
+      if (!affiche && temps > 5 && temps > prochain && bouquets < BOUQUETS) {
+        bouquets++; prochain = temps + entre(.7, 1.9);
+        const gauche = bouquets % 2;
+        lancer(W * (gauche ? entre(.06, .3) : entre(.7, .94)), sol * entre(.12, .5));
+      }
+    }
+    fusees = fusees.filter(f => {
+      f.t += dt;
+      if (f.t >= f.duree) { eclater(f); return false; }
+      return true;
+    });
+    etincelles = etincelles.filter(e => {
+      e.age += dt;
+      const k = Math.exp(-e.frein * dt);
+      e.vx *= k; e.vy = e.vy * k + e.poids * dt;
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      return e.age < e.vie && e.y < sol;
+    });
+  }
+
+  function ecrire() {
+    const p = Math.min(1, Math.max(0, (temps - .3) / (FIN_ECRITURE - .3)));
+    titre.style.setProperty('--trace', (p ? p * 100 : -6) + '%');
+    if (p === 1) { titre.classList.add('fini'); return; }
+    const ys = encre[Math.floor(p * encre.length)];
+    if (p > 0 && ys && ys.length) for (let i = 0; i < 5; i++) {
+      const a = hasard() * 7, v = entre(30, 190) * echelle;
+      etincelles.push({ x: boiteTitre.x + p * boiteTitre.w, y: boiteTitre.y + choix(ys), vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, vie: entre(.25, .8), taille: entre(3, 8), frein: 2, poids: 160 * echelle, couleur: choix([OR, CRAIE]), trainee: .05 });
+    }
+  }
+
+  const lueur = (c, x, y, taille, couleur) => c.drawImage(lueurs[couleur], x - taille, y - taille, taille * 2, taille * 2);
+
+  function dessiner() {
+    const a = actx;
+    a.setTransform(1, 0, 0, 1, 0, 0);
+    a.globalCompositeOperation = 'source-over'; a.globalAlpha = 1;
+    a.clearRect(0, 0, air.width, air.height);
+    a.drawImage(decor, 0, 0);
+    a.scale(dpr, dpr); a.globalCompositeOperation = 'lighter'; a.lineCap = 'round';
+
+    for (const f of fusees) {
+      for (let i = 0; i < 12; i++) {
+        const p = Math.max(0, f.t / f.duree - i * .022), m = 1 - (1 - p) ** 2;
+        a.globalAlpha = (1 - i / 12) * .9;
+        lueur(a, f.x0 + (f.x - f.x0) * p, sol + (f.y - sol) * m, (7 - i * .4) * Math.max(.8, echelle), i ? OR : CRAIE);
+      }
+      const p = f.t / f.duree, m = 1 - (1 - p) ** 2, t = 17 * Math.max(.8, echelle);
+      a.save(); a.globalCompositeOperation = 'source-over'; a.globalAlpha = 1;
+      a.translate(f.x0 + (f.x - f.x0) * p, sol + (f.y - sol) * m); a.rotate(p * 9);
+      a.drawImage(ballon, -t, -t, t * 2, t * 2); a.restore();
+    }
+    for (const e of etincelles) {
+      const reste = 1 - e.age / e.vie, x2 = e.x - e.vx * e.trainee, y2 = e.y - e.vy * e.trainee;
+      a.globalAlpha = Math.min(1, reste * 1.5) * .55;
+      a.strokeStyle = e.couleur; a.lineWidth = Math.max(.8, e.taille * .22 * reste);
+      a.beginPath(); a.moveTo(x2, y2); a.lineTo(e.x, e.y); a.stroke();
+      a.globalAlpha = Math.min(1, reste * 1.8);
+      lueur(a, e.x, e.y, e.taille * (.5 + reste * .5), e.couleur);
+    }
+    for (const c of chiffres) {
+      if (c.eclate === null) continue;
+      const t = temps - c.eclate;
+      if (c.rayon) {
+        const angle = calme || affiche ? .6 : temps * .45;
+        for (const p of c.points) {
+          const [x, y, z] = tourner(p.p, angle);
+          if (z < .05) continue;
+          const m = c.rayon * (1 - (1 - Math.min(1, t / p.duree)) ** 4);
+          a.globalAlpha = (.78 + .22 * Math.sin(temps * p.vitesse + p.phase)) * Math.min(1, .3 + z);
+          lueur(a, c.x + x * m, c.y + y * m, p.taille * (.55 + .45 * z), p.couleur);
+        }
+        continue;
+      }
+      for (const p of c.points) {
+        const m = 1 - (1 - Math.min(1, t / p.duree)) ** 4;
+        a.globalAlpha = .78 + .22 * Math.sin(temps * p.vitesse + p.phase);
+        lueur(a, c.x + p.dx * m, c.y + p.dy * m, p.taille, p.couleur);
+      }
+    }
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(air, 0, 0, W, sol);
+    // Reflet dans l'eau, découpé en vaguelettes
+    const eau = H - sol, bande = 3, etire = Math.min(2.1, sol / eau);
+    for (let y = 0; y < eau; y += bande) {
+      const sy = (sol - (y + bande) * etire) * dpr;
+      if (sy < 0) break;
+      const loin = y / eau;
+      ctx.globalAlpha = .6 * (1 - loin * .72);
+      const vague = Math.sin(y * .42 - temps * 2.2) * (1.5 + loin * 9) + Math.sin(y * .13 + temps) * loin * 7;
+      ctx.drawImage(air, 0, sy, air.width, bande * etire * dpr, vague, sol + y, W, bande);
+    }
+  }
+
+  let dernier = 0, actif = false;
+  function boucle(ms) {
+    const dt = Math.min(.1, (ms - dernier) / 1000 || 0); dernier = ms;
+    avancer(dt); dessiner();
+    // Animations réduites : on s'arrête dès que le feu demandé est terminé
+    if (calme && !fusees.length && !etincelles.length) { actif = false; return; }
+    requestAnimationFrame(boucle);
+  }
+  function demarrer() { if (!actif) { actif = true; dernier = performance.now(); requestAnimationFrame(boucle); } }
+
+  function toutAfficher() {
+    titre.classList.add('fini'); rive.classList.add('visible');
+    chiffresLances = 4; chiffres.forEach(c => c.eclate = -10);
+  }
+
+  $('feu').addEventListener('click', ev => {
+    ev.stopPropagation();
+    for (let i = 0; i < 3; i++) lancer(W * (.18 + i * .32 + entre(-.08, .08)), sol * entre(.14, .5), { duree: .7 + i * .22, force: 1.15 });
+    demarrer();
+  });
+  scene.addEventListener('click', ev => {
+    const s = scene.getBoundingClientRect(), y = ev.clientY - s.top;
+    if (y < sol * .95) { lancer(ev.clientX - s.left, y); demarrer(); }
+  });
+
+  const polices = Promise.all([
+    document.fonts.load('400 40px "Playwrite FR Moderne"', 'Bonne année'),
+    document.fonts.load('800 40px "Bricolage Grotesque"', '2027')
+  ]).catch(() => {});
+  Promise.race([polices, new Promise(r => setTimeout(r, 2500))]).then(() => {
+    preparer();
+    if (affiche) {
+      toutAfficher();
+      [[.1, .34, ROSE, 2.1], [.1, .34, OR, 1.3], [.9, .32, MENTHE, 2.1], [.9, .32, CIEL, 1.3], [.97, .84, OR, .9], [.03, .86, MENTHE, .9]].forEach(([x, y, couleur, force]) =>
+        lancer(W * x, sol * y, { couleur, force, duree: .5 }));
+      for (let i = 0; i < 62; i++) avancer(1 / 60);
+      dessiner();
+      return;
+    }
+    if (calme) { toutAfficher(); dessiner(); } else demarrer();
+    new ResizeObserver(() => {
+      if (toile.clientWidth === W && toile.clientHeight === H) return;
+      preparer(); dessiner();
+    }).observe(toile);
+  });
+})();
+</script>
+</body>
+</html>
