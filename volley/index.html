@@ -229,7 +229,7 @@
   // des gorges, le vieux village sous son château et, devant, l'olivier de la ville et le terrain.
   const CERVEAU = [[-400, 62], [-100, 84], [100, 102], [260, 120], [400, 131], [540, 137], [660, 131], [735, 120], [768, 104], [784, 62], [800, 0]];
   const GORGES = [[790, 0], [808, 58], [826, 88], [870, 102], [960, 108], [1100, 100], [1250, 84], [1440, 74], [1640, 58], [1840, 44]];
-  const COLLINE = [[640, 0], [740, 16], [820, 36], [872, 62], [910, 82], [935, 90], [985, 90], [1015, 76], [1070, 46], [1150, 24], [1300, 10], [1440, 0]];
+  const COLLINE = [[600, 0], [710, 12], [790, 32], [845, 55], [885, 73], [912, 83], [1008, 83], [1038, 70], [1090, 47], [1165, 27], [1300, 10], [1440, 0]];
 
   function dessinerDecor() {
     decor = nouvelleToile(W * dpr, H * dpr);
@@ -276,60 +276,95 @@
     relief(COLLINE, '#26305f');
 
     // pose(x, y) place l'origine ; les bâtiments gardent leurs proportions
-    const pose = (x, y, dessin) => { c.save(); c.translate(X(x), Y(y)); c.scale(e, -e); dessin(); c.restore(); };
+    const ev = Math.max(.7, e * 1.1);
+    const pose = (x, y, dessin, t = 1) => { c.save(); c.translate(X(x), Y(y)); c.scale(ev * t, -ev * t); dessin(); c.restore(); };
     const forme = (couleur, ...points) => { c.fillStyle = couleur; c.beginPath(); points.forEach(p => c.lineTo(...p)); c.fill(); };
+    const degrade = (y1, y2, ...tons) => { const g = c.createLinearGradient(0, y1, 0, y2); tons.forEach((t, i) => g.addColorStop(i / (tons.length - 1), t)); return g; };
+    const baie = (x, y, l, h, couleur) => { c.fillStyle = couleur; c.beginPath(); c.moveTo(x - l / 2, y); c.lineTo(x - l / 2, y + h - l / 2); c.arc(x, y + h - l / 2, l / 2, Math.PI, 0, true); c.lineTo(x + l / 2, y); c.fill(); };
+    const halo = (x, y, r, couleur) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, couleur); g.addColorStop(1, couleur.slice(0, 7) + '00'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+    const NUIT = '#2a2459', FENETRE = '#ffdf8e';
     const cypres = (x, y, h) => pose(x, y, () => {
-      c.fillStyle = '#16274a'; c.beginPath(); c.moveTo(0, h); c.quadraticCurveTo(h * .2, h * .3, h * .07, -3); c.lineTo(-h * .07, -3); c.quadraticCurveTo(-h * .2, h * .3, 0, h); c.fill();
+      for (const [s, couleur] of [[1, '#14244a'], [.45, '#2b4562']]) {
+        c.fillStyle = couleur; c.beginPath(); c.moveTo(0, h); c.quadraticCurveTo(h * .17 * s, h * .3, h * .06 * s, -3); c.lineTo(-h * .06, -3); c.quadraticCurveTo(-h * .17, h * .3, 0, h); c.fill();
+      }
+    });
+    const bosquet = (x, y, r) => pose(x, y, () => {
+      for (let i = 0; i < 7; i++) { c.fillStyle = choix(['#1b3352', '#234257', '#2d5260']); c.beginPath(); c.arc(entre(-1, 1) * r, entre(-.1, .6) * r, r * entre(.35, .6), 0, 7); c.fill(); }
     });
 
-    pose(958, 86, () => {                                      // le château féodal et sa tour carrée
-      const pierre = c.createLinearGradient(0, -6, 0, 46);
-      pierre.addColorStop(0, '#ffd59a'); pierre.addColorStop(1, '#b08bab');
-      forme(pierre, [-46, -8], [-46, 11], [-40, 14], [-35, 10], [-28, 15], [-20, 12], [-12, 18], [-12, -8]);
-      forme(pierre, [8, -8], [8, 30], [14, 24], [18, 15], [27, 13], [34, 16], [42, 7], [46, -8]);
-      forme(pierre, [-13, -8], [-12, 45], [-8, 45], [-8, 41], [-4, 41], [-4, 46], [0, 46], [0, 41], [4, 41], [4, 44], [8, 43], [10, 34], [11, -8]);
-      c.fillStyle = '#3a356f';
-      [[-3.5, 25, 4, 9], [-32, 0, 7, 7], [24, 1, 6, 7]].forEach(([x, y, l, h]) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h - l / 2); c.arc(x + l / 2, y + h - l / 2, l / 2, Math.PI, 0, true); c.lineTo(x + l, y); c.fill(); });
+    pose(960, 84, () => {                                      // le château féodal, éclairé sur son rocher
+      halo(0, 18, 105, '#ffb36b66');
+      const roc = degrade(-26, 4, '#4a3b70', '#a07a94');
+      forme(roc, [-84, -30], [-74, -14], [-66, -10], [-60, -1], [-44, 3], [46, 3], [58, -2], [66, -11], [78, -16], [88, -30]);
+      c.strokeStyle = '#3c316a'; c.lineWidth = 1;
+      for (let x = -66; x < 72; x += entre(6, 12)) { c.beginPath(); c.moveTo(x, entre(-10, -4)); c.lineTo(x + entre(-4, 4), entre(-24, -16)); c.stroke(); }
+      const pierre = degrade(-4, 46, '#ffe0a4', '#e9b489', '#b98a9c'), ombre = degrade(-4, 46, '#b57c78', '#7d5b85');
+      forme('#8a6488', [-30, 0], [-30, 21], [-25, 21], [-25, 18], [-20, 18], [-20, 22], [-12, 22], [-12, 0]);      // le mur du fond
+      forme(pierre, [-58, -4], [-57, 12], [-53, 15], [-49, 13], [-46, 17], [-38, 16], [-35, 11], [-28, 12], [-22, 9], [-10, 10], [-10, -2]);
+      forme(pierre, [10, -2], [10, 25], [15, 23], [17, 17], [23, 15], [27, 19], [33, 18], [36, 11], [44, 12], [49, 7], [53, 8], [57, -5]);
+      forme(pierre, [-58, -4], [-59, 20], [-55, 22], [-50, 20], [-48, -4]); forme(ombre, [-51, -4], [-51, 20], [-48, 17], [-47, -4]);    // la tourelle ruinée
+      forme(pierre, [-12, -3], [-11, 45], [-7.5, 45], [-7.5, 41.5], [-4, 41.5], [-4, 45.5], [-.5, 45.5], [-.5, 41.5], [3, 41.5], [3, 45], [5, 45], [6, -3]);
+      forme(ombre, [5, -3], [5, 45], [8, 43], [8, 40], [11.5, 38], [12, 30], [13, -3]);                                     // la tour carrée et sa face à l'ombre
+      c.fillStyle = '#8a5f78';                                 // l'appareil de pierre
+      for (let i = 0; i < 46; i++) { const t = i < 20, x = t ? entre(-10, 3) : choix([entre(-46, -14), entre(13, 46)]); c.globalAlpha = entre(.2, .5); c.fillRect(x, t ? entre(0, 39) : entre(-2, 8), entre(1.5, 3.2), .7); }
+      c.globalAlpha = 1;
+      baie(-3, 26, 4, 8, NUIT); baie(-3, 11, 2.2, 5, NUIT); baie(-40, 1, 6, 9, NUIT); baie(-24, 0, 4.4, 6.5, NUIT); baie(21, 1, 5, 9, NUIT); baie(31, 1, 5, 9, NUIT); baie(44, 0, 3.4, 5, NUIT);
     });
 
-    // Les maisons, de la rangée du haut à celle du bas
+    // Une maison : façade éclairée, pignon à l'ombre, toit de tuiles ; le bas se perd dans la ruelle
     const maison = (x, y, l, h) => pose(x, y, () => {
-      c.fillStyle = choix(['#c98f8c', '#b67f92', '#d9a58d', '#a97796', '#cf9a7c']); c.fillRect(-l / 2, -9, l, h + 9);
-      c.fillStyle = '#2b265c55'; c.fillRect(l * .22, -9, l * .28, h + 9);
-      const p = entre(3, 5);
-      forme(choix(['#8d4a56', '#9c5450', '#7d4259']), [-l / 2 - 1.2, h], [-l / 2 + 1.5, h + p], [l / 2 - 1.5, h + p], [l / 2 + 1.2, h]);
-      for (let j = 2.5; j < h - 3; j += 5.5) for (let i = -l / 2 + 2.4; i < l / 2 - 3; i += 4.6) {
-        c.fillStyle = hasard() < .5 ? OR : '#4a3a70'; c.fillRect(i, j, 2, 3);
+      const mur = choix(['#e8b78f', '#dba283', '#cf9188', '#f0c99c', '#c48591', '#e3a98a']), tuile = choix(['#a9604f', '#96504f', '#b86f57', '#8a4a55']);
+      const s = choix([-1, 1, 1]), f = l * .7, d = l - f, p = entre(3.5, 5.5), g = -l / 2, a = s > 0 ? g : g + d, b = a + f, loin = s > 0 ? b + d : a - d, pres = s > 0 ? b : a;
+      forme(degrade(-10, h, '#3d3268', '#4f3c70', '#83597e'), [pres, -10], [pres, h], [(pres + loin) / 2, h + p * .8], [loin, h - .5], [loin, -10]);
+      c.fillStyle = degrade(-10, h, '#4a3a6e', '#a8717f', mur, mur); c.fillRect(a, -10, f, h + 10);
+      forme(tuile, [a - 1.2, h - .6], [b + 1.2, h - .6], [b + s * d * .5 - (s < 0 ? 0 : 1), h + p], [a + s * d * .5 + (s < 0 ? 1 : 0), h + p]);
+      c.strokeStyle = '#e39a73'; c.lineWidth = .7; c.globalAlpha = .7; c.beginPath(); c.moveTo(a + s * d * .5 + 1, h + p); c.lineTo(b + s * d * .5 - 1, h + p); c.stroke(); c.globalAlpha = 1;
+      c.fillStyle = '#5d3c5f88'; c.fillRect(a, h - 2, f, 1.4);
+      const n = Math.max(1, Math.round(f / 6)), pas = f / n;
+      for (let j = h - 7.5; j > 0; j -= 7) for (let i = 0; i < n; i++) {
+        const fx = a + pas * (i + .5), lumiere = hasard();
+        if (lumiere > .85) continue;
+        c.fillStyle = choix(['#6f8f9c', '#8a6a86', '#7d9a90']); c.fillRect(fx - 2, j, 4, 3.8);      // les volets
+        c.fillStyle = lumiere < .36 ? FENETRE : '#3c3068'; c.fillRect(fx - 1, j, 2, 3.8);
       }
     });
-    for (let y = 66; y >= 0; y -= 8.5) {
-      for (let x = 660 + entre(0, 10); x < 1290;) {
-        const l = entre(12, 20), libre = altitude(COLLINE, x) - y;
-        if (libre > 3 && hasard() < (x > 800 && x < 1090 ? .97 : .5)) maison(x, y + entre(-2, 2), l, entre(9, 16));
-        else if (libre > 3 && hasard() < .6) cypres(x, y, entre(14, 26));
-        x += l * e / kx * .94;
+
+    const eglise = () => pose(872, 17, () => {                 // l'église Saint-Laurent et son clocher à horloge
+      halo(0, 34, 62, '#ffc07a55');
+      const mur = degrade(-4, 80, '#e9b08c', '#ffe3ae', '#dcb0a4'), ombre = degrade(-4, 80, '#8d6180', '#9a7292');
+      forme(mur, [-36, -8], [-36, 22], [34, 22], [34, -8]); forme('#9c5550', [-38, 21.5], [-33, 29], [31, 29], [36, 21.5]);
+      for (const x of [-24, 23]) {                             // les deux absides, toits de tuiles et petites baies
+        const rond = c.createLinearGradient(x - 10, 0, x + 10, 0); rond.addColorStop(0, '#f6cf9e'); rond.addColorStop(1, '#9a6c85');
+        forme(rond, [x - 9.5, -8], [x - 9.5, 12], [x + 9.5, 12], [x + 9.5, -8]); forme('#b0654f', [x - 10.8, 12], [x, 18.5], [x + 10.8, 12]); baie(x, 1, 2.6, 7, NUIT);
       }
-    }
-    pose(868, 6, () => {                                       // l'église Saint-Laurent et son clocher à horloge
-      const mur = c.createLinearGradient(0, 0, 0, 80);
-      mur.addColorStop(0, '#ffdca6'); mur.addColorStop(1, '#d3a9ae');
-      forme(mur, [-34, -6], [-34, 21], [32, 25], [32, -6]);
-      forme('#8d4a56', [-36, 21], [-32, 25], [30, 29], [34, 25]);
-      for (const x of [-23, 22]) {                             // les deux absides, toits de tuiles et petites baies
-        forme('#c79a9c', [x - 9, -6], [x - 9, 11], [x + 9, 11], [x + 9, -6]);
-        forme('#8d4a56', [x - 10, 11], [x, 17], [x + 10, 11]);
-        c.fillStyle = '#3a356f'; c.fillRect(x - 1.2, 2, 2.4, 6);
+      forme(mur, [-11, -8], [-9.5, 66], [5, 66], [5.5, -8]); forme(ombre, [5.5, -8], [5, 66], [9.5, 66], [11, -8]);
+      for (const y of [22, 43, 65]) { c.fillStyle = '#a87a86'; c.fillRect(-11, y, 22, 1.7); }
+      forme(mur, [-6.5, 66.5], [-6.5, 80], [4, 80], [4, 66.5]); forme(ombre, [4, 66.5], [4, 80], [6.5, 80], [6.5, 66.5]);
+      baie(-2.3, 47, 5.4, 13, NUIT); baie(-2.3, 29, 2.6, 7, NUIT); baie(-2.3, -6, 6.5, 14, '#6b3f4e');
+      c.fillStyle = CRAIE; c.beginPath(); c.arc(-1, 73.2, 4.4, 0, 7); c.fill();
+      c.strokeStyle = NUIT; c.lineWidth = .9; c.beginPath(); c.moveTo(-1, 76.7); c.lineTo(-1, 73.2); c.lineTo(1.3, 74.6); c.stroke();
+      c.lineWidth = .8; c.beginPath(); c.moveTo(-4.5, 80); c.quadraticCurveTo(0, 94, 4.5, 80); c.moveTo(-3, 85); c.lineTo(3, 85); c.moveTo(0, 80); c.lineTo(0, 94); c.stroke();
+    }, .86);
+
+    // Les maisons s'étagent en suivant la pente, de la plus haute rangée à la plus basse
+    const rangs = [.66, .55, .44, .32, .2, .09, 0];
+    rangs.forEach((f, r) => {
+      if (f === .2) eglise();
+      const demi = 115 + r * 33, bord = entre(0, 12);
+      for (let x = 950 - demi + bord; x < 950 + demi * 1.1;) {
+        const haut = altitude(COLLINE, x), l = entre(13, 22), pres = Math.abs(x - 950) / demi;
+        const y = haut * f + entre(-1.5, 1.5), devantEglise = f < .2 && Math.abs(x - 872) < 36;
+        if (!devantEglise && haut > 14) {
+          if (hasard() < .95 - pres ** 3 * .6) maison(x, y, l, entre(11, 19));
+          else if (hasard() < .5) cypres(x, y, entre(16, 26));
+          else bosquet(x, y, entre(5, 8));
+        } else if (devantEglise && f === 0 && hasard() < .6) bosquet(x, y - 1, entre(4, 6));
+        x += l * ev / kx * entre(.86, 1.02);
       }
-      forme(mur, [-11, -6], [-9, 66], [9, 66], [11, -6]);
-      c.fillStyle = '#3a356f'; c.fillRect(-2, 12, 4, 6);
-      forme('#8f6f8c', [-10.5, 43], [-10.5, 44.5], [10.5, 44.5], [10.5, 43]);
-      forme('#8f6f8c', [-10, 65], [-10, 67], [10, 67], [10, 65]);
-      forme(mur, [-6.5, 67], [-6.5, 79], [6.5, 79], [6.5, 67]);
-      c.fillStyle = CRAIE; c.beginPath(); c.arc(0, 73, 4.3, 0, 7); c.fill();
-      c.strokeStyle = '#26305f'; c.lineWidth = .9; c.beginPath(); c.moveTo(-.2, 76.6); c.lineTo(0, 73); c.lineTo(-1, 75.8); c.stroke();
-      c.fillStyle = '#3a356f'; c.beginPath(); c.moveTo(-3, 48); c.lineTo(-3, 57); c.arc(0, 57, 3, Math.PI, 0, true); c.lineTo(3, 48); c.fill();
-      c.lineWidth = .8; c.strokeStyle = '#3a356f'; c.beginPath(); c.moveTo(-4, 79); c.quadraticCurveTo(0, 92, 4, 79); c.moveTo(0, 79); c.lineTo(0, 92); c.stroke();
+      if (r % 2) for (let i = 0; i < 3; i++) halo(X(950 + entre(-.8, .8) * demi), Y(altitude(COLLINE, 950) * f * .9), 15 * ev, '#ffc36b77');   // les réverbères des ruelles
     });
+    for (let x = 700; x < 1290; x += entre(14, 34)) if (Math.abs(x - 950) > 205) (hasard() < .35 ? cypres(x, 1, entre(15, 26)) : bosquet(x, 1, entre(5, 9)));
+
     // Les lumières de la campagne, puis la haie au bord du terrain
     for (let i = 0; i < W / kx * .12; i++) {
       const x = 720 + entre(-.5, .5) * W / kx;
@@ -373,7 +408,7 @@
     olivier(c, large ? W * .092 : W * .16, sol + g * .12, haut);
 
     // Le filet
-    const [x1, y] = P(-1.06, .22), [x2] = P(1.06, .22), h = Math.min((x2 - x1) * .17, sol * .17), bas = y - h * .5, top = y - h;
+    const [x1, y] = P(-1.06, .22), [x2] = P(1.06, .22), h = Math.min((x2 - x1) * .17, sol * .17) * .86 * .86, bas = y - h * .5, top = y - h;
     c.strokeStyle = '#fff6dc70'; c.lineWidth = .8; c.beginPath();
     const maille = Math.max(4, h * .085);
     for (let x = x1; x < x2; x += maille) { c.moveTo(x, top); c.lineTo(x, bas); }
