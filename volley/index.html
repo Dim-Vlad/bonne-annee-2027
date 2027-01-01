@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://dim-vlad.github.io/bonne-annee-2027/volley/">
 <meta property="og:title" content="Bonne année 2027 à tout le club de volley !">
 <meta property="og:description" content="Touchez pour servir le premier ballon de l'année.">
-<meta property="og:image" content="https://dim-vlad.github.io/bonne-annee-2027/volley/invitation-volley.jpg">
+<meta property="og:image" content="https://dim-vlad.github.io/bonne-annee-2027/volley/invitation-ollioules.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bonne année 2027, écrit en étincelles au-dessus de la rade de Toulon, un ballon de volley à la place du zéro, avec un bouton « Servir un ballon »">
+<meta property="og:image:alt" content="Bonne année 2027, écrit en étincelles au-dessus du village d'Ollioules, de son olivier et d'un terrain de volley, un ballon de volley à la place du zéro, avec un bouton « Servir un ballon »">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1c58'/%3E%3Cpath d='M16 5v22M5 16h22M8 8l16 16M24 8L8 24' stroke='%23ffd36b' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -32,7 +32,7 @@
     --nuit: #0d1c58;
     --crepuscule: #3a3f9a;
     --aurore: #e88aa0;
-    --eau: #0a1648;
+    --terrain: #3a1c33;
     --or: #ffd36b;
     --craie: #fff6dc;
     --horizon: 70svh;
@@ -41,7 +41,7 @@
     --ecriture: "Playwrite FR Moderne", "Segoe Script", cursive;
   }
   * { box-sizing: border-box; margin: 0; }
-  html { background: var(--eau); }
+  html { background: var(--terrain); }
   body { font-family: var(--texte); color: var(--craie); }
 
   .scene {
@@ -54,8 +54,8 @@
     -webkit-tap-highlight-color: transparent;
     background:
       linear-gradient(var(--nuit), var(--crepuscule) 62%, #7d5a9f 82%, var(--aurore)) top / 100% var(--horizon) no-repeat,
-      linear-gradient(#4b3f86, var(--eau) 45%) 0 var(--horizon) / 100% calc(100svh - var(--horizon)) no-repeat,
-      var(--eau);
+      linear-gradient(#9a4a45, var(--terrain)) 0 var(--horizon) / 100% calc(100svh - var(--horizon)) no-repeat,
+      var(--terrain);
   }
   canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 100svh; }
 
@@ -84,7 +84,7 @@
     font-size: clamp(1.125rem, .95rem + .8vw, 1.5rem);
     line-height: 1.4;
     text-wrap: balance;
-    text-shadow: 0 0 12px var(--eau), 0 0 4px var(--eau);
+    text-shadow: 0 0 12px var(--terrain), 0 0 4px var(--terrain);
   }
   button {
     font: 600 1.0625rem/1 var(--texte);
@@ -117,7 +117,7 @@
     button { flex: none; }
   }
 
-  /* Mode affiche : sert uniquement à fabriquer invitation-volley.jpg (volley/index.html?affiche) */
+  /* Mode affiche : sert uniquement à fabriquer invitation-ollioules.jpg (volley/index.html?affiche) */
   .affiche { --unite: .92vw; --horizon: 75svh; }
   .affiche .ciel { gap: 4px; padding-bottom: 72px; }
   .affiche .rive { padding: 0 0 14px; }
@@ -221,18 +221,18 @@
     if (affiche) sol = Math.round(H * .75);
     toile.width = W * dpr; toile.height = H * dpr;
     echelle = Math.max(.6, Math.min(W, H * 1.3) / 1000);
-    air = nouvelleToile(W * dpr, sol * dpr); actx = air.getContext('2d');
+    air = nouvelleToile(W * dpr, H * dpr); actx = air.getContext('2d');
     dessinerDecor(); placerChiffres(); lireTitre();
   }
 
-  // La rade de Toulon vue de la mer, sur un panorama de 1440 unités centré à l'écran :
-  // le Faron et sa falaise, le Coudon derrière, la ville, le port et la base navale.
-  const MONTS_OUEST = [[-400, 40], [-200, 58], [0, 66], [70, 80], [135, 92], [205, 84], [280, 68], [350, 60], [430, 52], [560, 0]];
-  const COUDON = [[820, 0], [900, 62], [960, 88], [1005, 120], [1030, 142], [1052, 154], [1070, 147], [1105, 116], [1160, 88], [1250, 64], [1440, 46], [1640, 54], [1840, 40]];
-  const FARON = [[300, 0], [370, 48], [430, 72], [490, 98], [550, 110], [630, 115], [700, 124], [780, 129], [846, 133], [856, 122], [880, 114], [893, 90], [935, 66], [1010, 44], [1120, 24], [1260, 0]];
+  // Ollioules, sur un panorama de 1440 unités centré à l'écran : le Gros Cerveau, l'entaille
+  // des gorges, le vieux village sous son château et, devant, l'olivier de la ville et le terrain.
+  const CERVEAU = [[-400, 62], [-100, 84], [100, 102], [260, 120], [400, 131], [540, 137], [660, 131], [735, 120], [768, 104], [784, 62], [800, 0]];
+  const GORGES = [[790, 0], [808, 58], [826, 88], [870, 102], [960, 108], [1100, 100], [1250, 84], [1440, 74], [1640, 58], [1840, 44]];
+  const COLLINE = [[640, 0], [740, 16], [820, 36], [872, 62], [910, 82], [935, 90], [985, 90], [1015, 76], [1070, 46], [1150, 24], [1300, 10], [1440, 0]];
 
   function dessinerDecor() {
-    decor = nouvelleToile(W * dpr, sol * dpr);
+    decor = nouvelleToile(W * dpr, H * dpr);
     const c = decor.getContext('2d'); c.scale(dpr, dpr);
     for (let i = 0; i < W * sol / 6500; i++) {
       c.globalAlpha = entre(.2, .75); c.fillStyle = CRAIE;
@@ -240,7 +240,7 @@
     }
     c.globalAlpha = 1;
 
-    const kx = Math.max(W / 1440, .5), ky = affiche ? .5 : Math.min(H, 1000) / 1000, e = Math.max(.62, Math.min(kx, ky * 1.15));
+    const kx = Math.max(W / 1440, .5), ky = affiche ? .74 : Math.min(H, 1000) / 1000, e = Math.max(.5, Math.min(kx, ky) * 1.05);
     const X = x => W / 2 + (x - 720) * kx, Y = y => sol - y * ky;
     const altitude = (monts, x) => {
       const i = monts.findIndex(p => p[0] > x);
@@ -257,7 +257,7 @@
       if (!falaise) return;
       const [x1, x2, haut, clair] = falaise, roche = crete.filter(([x]) => x >= x1 && x <= x2);
       const pied = roche.map(([x, h]) => [x, h - 3 - haut * Math.sin(Math.PI * (x - x1) / (x2 - x1)) ** .6 * entre(.45, 1.1)]);
-      const g = c.createLinearGradient(0, Y(155), 0, Y(70));
+      const g = c.createLinearGradient(0, Y(145), 0, Y(60));
       g.addColorStop(0, clair); g.addColorStop(1, couleur);
       c.fillStyle = g; c.beginPath();
       roche.forEach(([x, h]) => c.lineTo(X(x), Y(h)));
@@ -271,76 +271,159 @@
       }
       c.globalAlpha = 1;
     };
-    relief(MONTS_OUEST, '#57499a');
-    relief(COUDON, '#4b4391', [975, 1125, 44, '#8a6ca8']);
-    relief(FARON, '#35357f', [455, 897, 30, '#b88db4']);
+    relief(GORGES, '#514795', [806, 1010, 34, '#a582b0']);
+    relief(CERVEAU, '#40408a', [300, 783, 32, '#b88db4']);
+    relief(COLLINE, '#26305f');
 
-    // Le téléphérique du Faron
-    const bas = [655, 34], haut = [742, 126];
-    c.strokeStyle = '#fff6dc66'; c.lineWidth = .8;
-    c.beginPath(); c.moveTo(X(bas[0]), Y(bas[1])); c.quadraticCurveTo(X(712), Y(72), X(haut[0]), Y(haut[1])); c.stroke();
-    [.36, .7].forEach(t => {
-      const q = i => (1 - t) ** 2 * bas[i] + 2 * t * (1 - t) * [712, 72][i] + t * t * haut[i];
-      c.fillStyle = '#ff5a4f'; c.fillRect(X(q(0)) - 2.5 * e, Y(q(1)), 5 * e, 4.5 * e);
+    // pose(x, y) place l'origine ; les bâtiments gardent leurs proportions
+    const pose = (x, y, dessin) => { c.save(); c.translate(X(x), Y(y)); c.scale(e, -e); dessin(); c.restore(); };
+    const forme = (couleur, ...points) => { c.fillStyle = couleur; c.beginPath(); points.forEach(p => c.lineTo(...p)); c.fill(); };
+    const cypres = (x, y, h) => pose(x, y, () => {
+      c.fillStyle = '#16274a'; c.beginPath(); c.moveTo(0, h); c.quadraticCurveTo(h * .2, h * .3, h * .07, -3); c.lineTo(-h * .07, -3); c.quadraticCurveTo(-h * .2, h * .3, 0, h); c.fill();
     });
 
-    // Les pentes habitées
-    const ville = [[-400, 14], [0, 18], [300, 26], [520, 36], [700, 40], [900, 38], [1080, 26], [1300, 20], [1840, 14]];
-    relief(ville, '#1f2568');
-    for (let i = 0; i < W / kx * .6; i++) {
-      const x = 720 + entre(-.5, .5) * W / kx, h = altitude(ville, x) * 1.25;
-      c.globalAlpha = entre(.35, 1); c.fillStyle = choix([OR, OR, OR, '#ffb35c', CRAIE]);
-      const t = entre(1, 1.9);
-      c.fillRect(X(x), Y(3 + hasard() ** 1.4 * h), t, t);
+    pose(958, 86, () => {                                      // le château féodal et sa tour carrée
+      const pierre = c.createLinearGradient(0, -6, 0, 46);
+      pierre.addColorStop(0, '#ffd59a'); pierre.addColorStop(1, '#b08bab');
+      forme(pierre, [-46, -8], [-46, 11], [-40, 14], [-35, 10], [-28, 15], [-20, 12], [-12, 18], [-12, -8]);
+      forme(pierre, [8, -8], [8, 30], [14, 24], [18, 15], [27, 13], [34, 16], [42, 7], [46, -8]);
+      forme(pierre, [-13, -8], [-12, 45], [-8, 45], [-8, 41], [-4, 41], [-4, 46], [0, 46], [0, 41], [4, 41], [4, 44], [8, 43], [10, 34], [11, -8]);
+      c.fillStyle = '#3a356f';
+      [[-3.5, 25, 4, 9], [-32, 0, 7, 7], [24, 1, 6, 7]].forEach(([x, y, l, h]) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h - l / 2); c.arc(x + l / 2, y + h - l / 2, l / 2, Math.PI, 0, true); c.lineTo(x + l, y); c.fill(); });
+    });
+
+    // Les maisons, de la rangée du haut à celle du bas
+    const maison = (x, y, l, h) => pose(x, y, () => {
+      c.fillStyle = choix(['#c98f8c', '#b67f92', '#d9a58d', '#a97796', '#cf9a7c']); c.fillRect(-l / 2, -9, l, h + 9);
+      c.fillStyle = '#2b265c55'; c.fillRect(l * .22, -9, l * .28, h + 9);
+      const p = entre(3, 5);
+      forme(choix(['#8d4a56', '#9c5450', '#7d4259']), [-l / 2 - 1.2, h], [-l / 2 + 1.5, h + p], [l / 2 - 1.5, h + p], [l / 2 + 1.2, h]);
+      for (let j = 2.5; j < h - 3; j += 5.5) for (let i = -l / 2 + 2.4; i < l / 2 - 3; i += 4.6) {
+        c.fillStyle = hasard() < .5 ? OR : '#4a3a70'; c.fillRect(i, j, 2, 3);
+      }
+    });
+    for (let y = 66; y >= 0; y -= 8.5) {
+      for (let x = 660 + entre(0, 10); x < 1290;) {
+        const l = entre(12, 20), libre = altitude(COLLINE, x) - y;
+        if (libre > 3 && hasard() < (x > 800 && x < 1090 ? .97 : .5)) maison(x, y + entre(-2, 2), l, entre(9, 16));
+        else if (libre > 3 && hasard() < .6) cypres(x, y, entre(14, 26));
+        x += l * e / kx * .94;
+      }
     }
+    pose(868, 6, () => {                                       // l'église Saint-Laurent et son clocher à horloge
+      const mur = c.createLinearGradient(0, 0, 0, 80);
+      mur.addColorStop(0, '#ffdca6'); mur.addColorStop(1, '#d3a9ae');
+      forme(mur, [-34, -6], [-34, 21], [32, 25], [32, -6]);
+      forme('#8d4a56', [-36, 21], [-32, 25], [30, 29], [34, 25]);
+      for (const x of [-23, 22]) {                             // les deux absides, toits de tuiles et petites baies
+        forme('#c79a9c', [x - 9, -6], [x - 9, 11], [x + 9, 11], [x + 9, -6]);
+        forme('#8d4a56', [x - 10, 11], [x, 17], [x + 10, 11]);
+        c.fillStyle = '#3a356f'; c.fillRect(x - 1.2, 2, 2.4, 6);
+      }
+      forme(mur, [-11, -6], [-9, 66], [9, 66], [11, -6]);
+      c.fillStyle = '#3a356f'; c.fillRect(-2, 12, 4, 6);
+      forme('#8f6f8c', [-10.5, 43], [-10.5, 44.5], [10.5, 44.5], [10.5, 43]);
+      forme('#8f6f8c', [-10, 65], [-10, 67], [10, 67], [10, 65]);
+      forme(mur, [-6.5, 67], [-6.5, 79], [6.5, 79], [6.5, 67]);
+      c.fillStyle = CRAIE; c.beginPath(); c.arc(0, 73, 4.3, 0, 7); c.fill();
+      c.strokeStyle = '#26305f'; c.lineWidth = .9; c.beginPath(); c.moveTo(-.2, 76.6); c.lineTo(0, 73); c.lineTo(-1, 75.8); c.stroke();
+      c.fillStyle = '#3a356f'; c.beginPath(); c.moveTo(-3, 48); c.lineTo(-3, 57); c.arc(0, 57, 3, Math.PI, 0, true); c.lineTo(3, 48); c.fill();
+      c.lineWidth = .8; c.strokeStyle = '#3a356f'; c.beginPath(); c.moveTo(-4, 79); c.quadraticCurveTo(0, 92, 4, 79); c.moveTo(0, 79); c.lineTo(0, 92); c.stroke();
+    });
+    // Les lumières de la campagne, puis la haie au bord du terrain
+    for (let i = 0; i < W / kx * .12; i++) {
+      const x = 720 + entre(-.5, .5) * W / kx;
+      if (x > 690 && x < 1230) continue;
+      c.globalAlpha = entre(.3, .9); c.fillStyle = choix([OR, OR, '#ffb35c', CRAIE]);
+      c.fillRect(X(x), Y(4 + hasard() ** 1.6 * 34), 1.6, 1.6);
+    }
+    c.globalAlpha = 1; c.fillStyle = '#14294a';
+    for (let x = -10; x < W + 10; x += 7 * e) { c.beginPath(); c.arc(x, sol + 2, entre(5, 11) * e, 0, 7); c.fill(); }
+
+    dessinerTerrain(c);
+  }
+
+  // Le terrain vu du fond de court : plus c'est loin, plus c'est près de l'horizon
+  function dessinerTerrain(c) {
+    const g = H - sol, large = W > H, demi = (large ? .33 : .36) * Math.min(W, H * 1.7) / .22;
+    const P = (x, p) => [W / 2 + x * demi * p, sol + p * g];
+    const trace = (...points) => { c.beginPath(); points.forEach(p => c.lineTo(...P(...p))); };
+    const fond = c.createLinearGradient(0, sol, 0, H);
+    fond.addColorStop(0, '#2f6257'); fond.addColorStop(1, '#12302f');
+    c.fillStyle = fond; c.fillRect(0, sol, W, g);
+    const court = c.createLinearGradient(0, sol, 0, H);
+    court.addColorStop(0, '#d0745a'); court.addColorStop(.4, '#9a4a45'); court.addColorStop(1, '#6b2f3c');
+    trace([-1, .122], [1, .122], [1, 1.05], [-1, 1.05]); c.fillStyle = court; c.fill();
+    c.strokeStyle = CRAIE; c.lineJoin = 'round';
+    const ligne = (e, ...points) => { trace(...points); c.lineWidth = e; c.stroke(); };
+    const texte = document.querySelector('.rive p').getBoundingClientRect();
+    if (texte.width) {                                         // les lignes s'estompent derrière la phrase
+      const voile = c.createLinearGradient(0, 0, W, 0), borne = x => Math.min(1, Math.max(0, x / W));
+      [[texte.left - 40, CRAIE], [texte.left, '#fff6dc1f'], [texte.right, '#fff6dc1f'], [texte.right + 40, CRAIE]].forEach(([x, t]) => voile.addColorStop(borne(x), t));
+      c.strokeStyle = voile;
+    }
+    c.globalAlpha = .85;
+    ligne(1.5, [-1, .173], [1, .173]); ligne(2.5, [-1, .3], [1, .3]);
+    c.strokeStyle = CRAIE; ligne(1.5, [-1, .122], [1, .122]);
+    c.fillStyle = CRAIE;
+    for (const s of [-1, 1]) { c.beginPath(); [[s, .122], [s, 1.05], [s * .985, 1.05], [s * .985, .122]].forEach(p => c.lineTo(...P(...p))); c.fill(); }
     c.globalAlpha = 1;
 
-    // Tout ce qui est au bord de l'eau garde ses proportions : pose(x) y place l'origine
-    const pose = (x, dessin) => { c.save(); c.translate(X(x), sol); c.scale(e, -e); dessin(); c.restore(); };
-    const forme = (couleur, ...points) => { c.fillStyle = couleur; c.beginPath(); points.forEach(p => c.lineTo(...p)); c.fill(); };
-    const fenetres = (x, y, l, h, pasX, pasY, part) => {
-      for (let j = y; j < y + h; j += pasY) for (let i = x; i < x + l; i += pasX)
-        if (hasard() < part) { c.globalAlpha = entre(.5, 1); c.fillStyle = OR; c.fillRect(i, j, 1.5, 1.5); }
-      c.globalAlpha = 1;
-    };
-    const NUIT = '#121a50', COQUE = '#7f86b5', PONT = '#a3a8cf';
+    const haut = large ? Math.min(W * .185, sol * .6) : Math.min(W * .5, sol * .36);
+    olivier(c, large ? W * .092 : W * .16, sol + g * .12, haut);
 
-    pose(720, () => {                                          // le front de port et ses mâts
-      [[-62, 54, 19], [-4, 62, 22], [62, 48, 18]].forEach(([x, l, h]) => {
-        c.fillStyle = '#6a5a98'; c.fillRect(x, 0, l, h); c.fillStyle = '#8f78ac'; c.fillRect(x, h - 1.5, l, 1.5);
-        fenetres(x + 3, 4, l - 5, h - 6, 4, 4, .6);
-      });
-      c.fillStyle = CRAIE; c.globalAlpha = .7;
-      for (let x = -56; x < 108; x += entre(5, 11)) c.fillRect(x, 0, .6, entre(8, 15));
-      c.globalAlpha = 1;
-    });
-    [[385, -1], [335, -1]].forEach(([x, sens]) => pose(x, () => { // les grues de l'arsenal
-      c.scale(sens, 1); c.strokeStyle = '#8b83bd'; c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(-5, 0); c.lineTo(0, 30); c.lineTo(5, 0); c.moveTo(0, 28); c.lineTo(0, 40); c.lineTo(34, 52); c.moveTo(0, 40); c.lineTo(-11, 36); c.stroke();
-      c.fillStyle = '#ff5a4f'; c.fillRect(33, 51, 2, 2);
-    }));
-    pose(500, () => {                                          // le porte-avions
-      forme(COQUE, [-84, 11], [-76, 0], [70, 0], [88, 12], [88, 14], [-84, 14]);
-      forme(PONT, [-86, 13], [92, 13], [92, 15.5], [-86, 15.5]);
-      forme(COQUE, [8, 15], [8, 25], [13, 25], [13, 31], [30, 31], [32, 24], [38, 24], [38, 15]);
-      c.fillStyle = COQUE; c.fillRect(20, 31, 1.6, 15); c.fillRect(15, 38, 11, 1.2);
-      fenetres(-70, 6, 140, 2, 7, 4, .7); fenetres(15, 27, 14, 2, 3, 4, 1);
-      c.fillStyle = '#ff5a4f'; c.fillRect(19.8, 46, 2, 2);
-    });
-    pose(905, () => {                                          // la navette de la rade
-      forme(CRAIE, [-25, 8], [-21, 0], [20, 0], [27, 8]);
-      forme('#dfe3f5', [-20, 8], [-20, 15], [12, 15], [17, 8]);
-      c.fillStyle = '#2f6fd0'; c.fillRect(-23, 4.5, 47, 1.6);
-      c.fillStyle = '#35357f'; for (let x = -17; x < 11; x += 5) c.fillRect(x, 10, 3.2, 2.8);
-      c.fillStyle = CRAIE; c.fillRect(0, 15, .9, 7);
-    });
-    pose(1040, () => {                                         // la tour Royale
-      forme(NUIT, [-60, 0], [-34, 5], [60, 7], [260, 9], [420, 0]);
-      forme('#8d6f9f', [-27, 4], [-24, 21], [24, 21], [27, 4]);
-      forme('#a98aae', [-26, 19], [-26, 23], [26, 23], [26, 19]);
-      c.fillStyle = NUIT; for (let x = -18; x <= 18; x += 9) c.fillRect(x - 1, 11, 2, 3.5);
-      c.fillStyle = CRAIE; c.fillRect(-.4, 23, .8, 11);
-    });
+    // Le filet
+    const [x1, y] = P(-1.06, .22), [x2] = P(1.06, .22), h = Math.min((x2 - x1) * .17, sol * .17), bas = y - h * .5, top = y - h;
+    c.strokeStyle = '#fff6dc70'; c.lineWidth = .8; c.beginPath();
+    const maille = Math.max(4, h * .085);
+    for (let x = x1; x < x2; x += maille) { c.moveTo(x, top); c.lineTo(x, bas); }
+    for (let j = top; j < bas; j += maille) { c.moveTo(x1, j); c.lineTo(x2, j); }
+    c.stroke();
+    c.fillStyle = CRAIE; c.fillRect(x1, top, x2 - x1, Math.max(3, h * .08)); c.fillRect(x1, bas, x2 - x1, Math.max(1.2, h * .025));
+    const l = Math.max(3, h * .06);
+    for (const x of [x1, x2]) {
+      c.fillStyle = '#0c1c3a66'; c.beginPath(); c.ellipse(x, y, l * 2.4, l * .7, 0, 0, 7); c.fill();
+      c.fillStyle = CIEL; c.fillRect(x - l / 2, top - l, l, h + l);
+    }
+    for (const s of [-1, 1]) {                                 // les antennes rouges et blanches
+      const x = P(s, .22)[0], n = 9, m = h * .8 / n;
+      for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? CRAIE : '#ff5a4f'; c.fillRect(x - 1.2, bas - (i + 1) * m, 2.4, m); }
+    }
+  }
+
+  // L'olivier d'Ollioules : tronc noueux, racines apparentes, feuillage en bouquets
+  function olivier(c, x, y, t) {
+    c.save(); c.translate(x, y); c.scale(t, -t); c.lineCap = 'round';
+    c.fillStyle = '#0c1c3a66'; c.beginPath(); c.ellipse(.03, 0, .34, .03, 0, 0, 7); c.fill();
+    const bouquets = [[-.31, .58, .13], [-.2, .76, .15], [.02, .86, .15], [.22, .78, .15], [.35, .6, .13], [-.06, .64, .12], [.14, .6, .11], [-.38, .7, .08], [.4, .74, .08]];
+    const touffe = ([bx, by, r], nb) => {
+      for (let i = 0; i < nb; i++) {
+        const a = hasard() * 7, d = Math.sqrt(hasard()) * r * 1.12, dx = Math.cos(a) * d, dy = Math.sin(a) * d * .8;
+        const jour = (dy / r + .5 - dx / r * .2) * .7 + entre(-.25, .3);
+        c.fillStyle = jour > .78 ? '#c3d993' : jour > .5 ? '#86ab63' : jour > .22 ? '#507d52' : '#28504a';
+        c.beginPath(); c.ellipse(bx + dx, by + dy, .021, .0065, entre(-1, 1) + a * .3, 0, 7); c.fill();
+      }
+    };
+    const fond = ([bx, by, r]) => { c.fillStyle = '#1b3b40'; c.beginPath(); c.ellipse(bx, by, r * .95, r * .76, 0, 0, 7); c.fill(); };
+    bouquets.slice(0, 5).forEach(b => { fond(b); touffe(b, 170); });
+    const bois = c.createLinearGradient(-.12, 0, .14, 0);
+    bois.addColorStop(0, '#d8a98e'); bois.addColorStop(.4, '#8a6070'); bois.addColorStop(1, '#3f315a');
+    c.fillStyle = bois; c.strokeStyle = bois;
+    // Tronc tordu, du pied à la fourche
+    c.beginPath(); c.moveTo(-.26, -.015);
+    c.bezierCurveTo(-.16, .035, -.12, .05, -.1, .12); c.bezierCurveTo(-.07, .2, -.14, .25, -.1, .34);
+    c.bezierCurveTo(-.08, .4, -.14, .44, -.2, .52); c.lineTo(-.165, .54);
+    c.bezierCurveTo(-.1, .47, -.05, .45, -.02, .43); c.bezierCurveTo(0, .5, -.02, .56, 0, .64); c.lineTo(.035, .64);
+    c.bezierCurveTo(.03, .55, .05, .5, .07, .43); c.bezierCurveTo(.12, .46, .18, .5, .24, .58); c.lineTo(.27, .555);
+    c.bezierCurveTo(.2, .44, .13, .4, .11, .33); c.bezierCurveTo(.07, .25, .14, .19, .1, .12);
+    c.bezierCurveTo(.12, .05, .18, .03, .29, -.015); c.bezierCurveTo(.2, .005, .15, .005, .1, -.03);
+    c.bezierCurveTo(.08, .01, .04, .01, .01, -.035); c.bezierCurveTo(-.02, .01, -.07, .01, -.11, -.025); c.bezierCurveTo(-.14, .005, -.2, .0, -.26, -.015);
+    c.fill();
+    c.strokeStyle = '#33284f'; c.lineWidth = .008;              // les veines du bois
+    [[-.05, .03, -.03, .15, -.08, .26, -.04, .38], [.03, .02, .06, .14, 0, .24, .04, .4], [.07, .05, .05, .15, .08, .24, .08, .34]].forEach(v => { c.beginPath(); c.moveTo(v[0], v[1]); c.bezierCurveTo(...v.slice(2)); c.stroke(); });
+    c.fillStyle = '#33284f'; c.beginPath(); c.ellipse(-.02, .2, .016, .034, .3, 0, 7); c.fill();
+    bouquets.slice(5).forEach(b => { touffe(b, 120); });
+    c.restore();
   }
 
   function placerChiffres() {
@@ -461,22 +544,21 @@
   const lueur = (c, x, y, taille, couleur) => c.drawImage(lueurs[couleur], x - taille, y - taille, taille * 2, taille * 2);
 
   function dessiner() {
-    const a = actx;
+    const a = actx, depart = sol + (H - sol) * .3;              // les ballons partent du terrain
     a.setTransform(1, 0, 0, 1, 0, 0);
     a.globalCompositeOperation = 'source-over'; a.globalAlpha = 1;
     a.clearRect(0, 0, air.width, air.height);
-    a.drawImage(decor, 0, 0);
     a.scale(dpr, dpr); a.globalCompositeOperation = 'lighter'; a.lineCap = 'round';
 
     for (const f of fusees) {
       for (let i = 0; i < 12; i++) {
         const p = Math.max(0, f.t / f.duree - i * .022), m = 1 - (1 - p) ** 2;
         a.globalAlpha = (1 - i / 12) * .9;
-        lueur(a, f.x0 + (f.x - f.x0) * p, sol + (f.y - sol) * m, (7 - i * .4) * Math.max(.8, echelle), i ? OR : CRAIE);
+        lueur(a, f.x0 + (f.x - f.x0) * p, depart + (f.y - depart) * m, (7 - i * .4) * Math.max(.8, echelle), i ? OR : CRAIE);
       }
       const p = f.t / f.duree, m = 1 - (1 - p) ** 2, t = 17 * Math.max(.8, echelle);
       a.save(); a.globalCompositeOperation = 'source-over'; a.globalAlpha = 1;
-      a.translate(f.x0 + (f.x - f.x0) * p, sol + (f.y - sol) * m); a.rotate(p * 9);
+      a.translate(f.x0 + (f.x - f.x0) * p, depart + (f.y - depart) * m); a.rotate(p * 9);
       a.drawImage(ballon, -t, -t, t * 2, t * 2); a.restore();
     }
     for (const e of etincelles) {
@@ -510,17 +592,15 @@
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
-    ctx.drawImage(air, 0, 0, W, sol);
-    // Reflet dans l'eau, découpé en vaguelettes
-    const eau = H - sol, bande = 3, etire = Math.min(2.1, sol / eau);
-    for (let y = 0; y < eau; y += bande) {
-      const sy = (sol - (y + bande) * etire) * dpr;
-      if (sy < 0) break;
-      const loin = y / eau;
-      ctx.globalAlpha = .6 * (1 - loin * .72);
-      const vague = Math.sin(y * .42 - temps * 2.2) * (1.5 + loin * 9) + Math.sin(y * .13 + temps) * loin * 7;
-      ctx.drawImage(air, 0, sy, air.width, bande * etire * dpr, vague, sol + y, W, bande);
-    }
+    ctx.drawImage(decor, 0, 0, W, H);
+    // Le feu d'artifice éclaire le sol du terrain
+    const g = H - sol, etire = Math.min(2.1, sol / g);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .13;
+    ctx.setTransform(dpr, 0, 0, -dpr, 0, H * dpr);
+    ctx.drawImage(air, 0, (sol - g * etire) * dpr, air.width, g * etire * dpr, 0, 0, W, g);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+    ctx.drawImage(air, 0, 0, W, H);
   }
 
   let dernier = 0, actif = false;
@@ -556,7 +636,7 @@
     preparer();
     if (affiche) {
       toutAfficher();
-      [[.1, .34, ROSE, 2.1], [.1, .34, OR, 1.3], [.9, .32, MENTHE, 2.1], [.9, .32, CIEL, 1.3], [.97, .84, OR, .9], [.03, .86, MENTHE, .9]].forEach(([x, y, couleur, force]) =>
+      [[.1, .34, ROSE, 2.1], [.1, .34, OR, 1.3], [.9, .32, MENTHE, 2.1], [.9, .32, CIEL, 1.3]].forEach(([x, y, couleur, force]) =>
         lancer(W * x, sol * y, { couleur, force, duree: .5 }));
       for (let i = 0; i < 62; i++) avancer(1 / 60);
       dessiner();
